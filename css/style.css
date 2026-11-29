@@ -101,7 +101,7 @@ body.open .book-shadow {
   width: var(--pw);
   aspect-ratio: 1000 / 1408;
   transform-style: preserve-3d;
-  transform: translate3d(0, 0, 0) rotateX(6deg) rotateY(-9deg);
+  transform: translate3d(0, 0, 0) rotateX(7deg) rotateY(-11deg);
   transition: transform 1.2s var(--ease);
   will-change: transform;
   pointer-events: none;
@@ -391,7 +391,16 @@ body.open .cover-face { pointer-events: none; }
   background-image: url("../assets/cover.jpg");
   background-size: cover;
   background-position: center;
-  filter: saturate(.92) contrast(1.04) brightness(.94);
+  filter: saturate(.88) contrast(1.12) brightness(.84);
+}
+/* 가죽 결: 가장자리 음영과 왼쪽 위 빛 */
+.cover-face.front::after {
+  content: "";
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(128deg, rgba(255, 226, 188, .07) 0%, transparent 26%),
+    radial-gradient(118% 88% at 52% 38%, transparent 34%, rgba(0, 0, 0, .42) 100%);
+  pointer-events: none;
 }
 /* 가죽 결: 빛이 스치는 광택 */
 .cover-sheen {
