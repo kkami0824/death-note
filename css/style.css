@@ -225,13 +225,13 @@ body.open .book {
 .entry .body { min-width: 0; }
 .entry .name {
   font-family: "Nanum Pen Script", cursive;
-  font-size: 25px; line-height: 1.16; color: #1d1712;
+  font-size: 30px; line-height: 1.16; color: #1d1712;
   letter-spacing: .01em;
   overflow-wrap: anywhere;
 }
 .entry .note {
-  font-size: 12px; line-height: 1.5; color: var(--ink-soft);
-  margin-top: 1px; overflow-wrap: anywhere;
+  font-size: 12.5px; line-height: 1.5; color: var(--ink-soft);
+  margin-top: 0; overflow-wrap: anywhere;
 }
 .entry .meta {
   display: flex; align-items: center; gap: 4px;
@@ -294,7 +294,8 @@ body.open .book {
   border-top: 1px solid rgba(122, 96, 60, .3);
   display: flex; flex-direction: column; gap: 2px;
 }
-.composer-row { display: flex; align-items: flex-end; gap: 8px; }
+.composer-row { display: flex; align-items: flex-end; gap: 8px; border-bottom: 1px solid rgba(122, 96, 60, .38); transition: border-color .2s; }
+.composer-row:focus-within { border-bottom-color: var(--ink); }
 .field {
   width: 100%; border: 0; background: none; color: var(--ink);
   font-family: "Gowun Batang", serif; outline: none;
@@ -302,12 +303,12 @@ body.open .book {
 .field::placeholder { color: #b0a48d; opacity: 1; }
 .field.name {
   font-family: "Nanum Pen Script", cursive;
-  font-size: 25px; line-height: 1.3; padding: 2px 2px 4px;
-  border-bottom: 1px solid rgba(122, 96, 60, .38);
+  font-size: 27px; line-height: 1.3; padding: 2px 2px 6px;
+  border-bottom: 0;
   transition: border-color .2s;
 }
 .field.name:focus { border-bottom-color: var(--ink); }
-.field.name.nudge { animation: nudge .34s var(--ease); border-bottom-color: var(--accent); }
+.field.name.nudge { animation: nudge .34s var(--ease); }
 @keyframes nudge {
   0%, 100% { transform: translateX(0); }
   25% { transform: translateX(-4px); }
@@ -315,11 +316,11 @@ body.open .book {
   80% { transform: translateX(-1.5px); }
 }
 .field.note {
-  font-size: 12px; padding: 5px 2px 3px;
-  border-bottom: 1px solid transparent;
+  font-size: 12px; padding: 6px 2px 3px;
+  border-bottom: 1px solid rgba(122, 96, 60, .16);
   transition: border-color .2s;
 }
-.field.note:focus { border-bottom-color: rgba(122, 96, 60, .38); }
+.field.note:focus { border-bottom-color: rgba(122, 96, 60, .45); }
 
 .writebtn {
   position: relative; flex: 0 0 auto;
@@ -519,7 +520,7 @@ body.open .cover-face { pointer-events: none; }
   padding: 2px 0 3px; border-bottom: 1px solid rgba(122, 96, 60, .22);
 }
 .cal-week span {
-  text-align: center; font-size: 9.5px; color: #8d8071; letter-spacing: .04em;
+  text-align: center; font-size: 10px; color: #8d8071; letter-spacing: .04em;
 }
 .cal-week .sun { color: #a4614f; }
 .cal-week .sat { color: #5c6f86; }
@@ -532,7 +533,7 @@ body.open .cover-face { pointer-events: none; }
   position: relative;
   aspect-ratio: 1 / 1;
   border: 0; background: none; cursor: pointer;
-  font-family: "Gowun Batang", serif; font-size: 10.5px; color: #3b3226;
+  font-family: "Gowun Batang", serif; font-size: 11.5px; color: #3b3226;
   border-radius: 50%;
   display: grid; place-items: center;
   transition: background .16s, color .16s;
@@ -589,11 +590,22 @@ body.open .cover-face { pointer-events: none; }
 }
 body.open .hint { opacity: 0; transform: translateX(-50%) translateY(8px); animation: none; }
 
+.caption {
+  position: absolute; left: 50%; bottom: 12px;
+  transform: translateX(-50%);
+  margin: 0; white-space: nowrap;
+  font-family: "Gowun Batang", serif;
+  font-size: 8.5px; letter-spacing: .3em;
+  color: rgba(255, 235, 205, .24);
+  pointer-events: none;
+}
+
 /* ---------- 토스트 ---------- */
 .toast {
-  position: fixed; left: 50%; top: clamp(14px, 4vh, 42px);
+  position: fixed; left: 50%;
+  bottom: calc(50% - (var(--pw) * .704) - 12px);
   z-index: 60;
-  transform: translate(-50%, -18px);
+  transform: translate(-50%, 14px);
   max-width: min(440px, calc(100vw - 28px));
   padding: 13px 16px 13px 17px;
   border-radius: 3px;
@@ -613,8 +625,7 @@ body.open .hint { opacity: 0; transform: translateX(-50%) translateY(8px); anima
   position: absolute; left: 0; top: 9px; bottom: 9px; width: 2px;
   background: linear-gradient(180deg, rgba(141, 47, 38, .0), rgba(141, 47, 38, .75), rgba(141, 47, 38, .0));
 }
-.toast.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
-.toast .t-text { flex: 1 1 auto; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }.toast .t-text { flex: 1 1 auto; }
 .toast .t-act {
   flex: 0 0 auto; border: 0; background: none; cursor: pointer;
   font-family: "Gowun Batang", serif; font-size: 11.5px; color: var(--accent);
@@ -700,7 +711,9 @@ body.open .hint { opacity: 0; transform: translateX(-50%) translateY(8px); anima
   .writebtn { font-size: 11.5px; padding: 8px 11px 8px 9px; }
   .rules-link { display: inline-block; }
   .calendar { top: 46px; right: 8px; width: min(252px, calc(100% - 16px)); }
-  .toast { font-size: 12.5px; }
+  .toast { font-size: 12.5px; top: max(10px, env(safe-area-inset-top)); bottom: auto; transform: translate(-50%, -16px); }
+  .toast.show { transform: translate(-50%, 0); }
+  .caption { letter-spacing: .18em; font-size: 8px; }
 }
 
 @media (max-width: 420px) {
