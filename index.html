@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DEATH NOTE — 오늘 빡치게 한 사람 이름을 적는 노트</title>
+<meta name="description" content="오늘 빡치게 한 사람의 이름을 적으면 마음이 조금 평온해지는 노트. 날짜별로 기록이 남고, 지난 기록은 달력으로 찾아볼 수 있어요.">
+<meta name="theme-color" content="#0c0a09">
+<meta property="og:title" content="DEATH NOTE — 오늘 빡치게 한 사람 이름을 적는 노트">
+<meta property="og:description" content="표지를 눌러 펼치고, 오늘 빡치게 한 사람의 이름을 적어 보세요. 적고 나면 마음이 조금 가벼워집니다.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="lamp" aria-hidden="true"></div>
+<div class="dust" aria-hidden="true">
+  <i style="--x:12%;--d:0s;--s:2px;--t:26s"></i>
+  <i style="--x:24%;--d:-6s;--s:3px;--t:32s"></i>
+  <i style="--x:37%;--d:-14s;--s:2px;--t:23s"></i>
+  <i style="--x:49%;--d:-3s;--s:2px;--t:29s"></i>
+  <i style="--x:58%;--d:-19s;--s:3px;--t:35s"></i>
+  <i style="--x:67%;--d:-9s;--s:2px;--t:27s"></i>
+  <i style="--x:79%;--d:-22s;--s:2px;--t:31s"></i>
+  <i style="--x:88%;--d:-12s;--s:3px;--t:24s"></i>
+</div>
+
+<main class="stage" id="stage">
+  <div class="book-shadow" aria-hidden="true"></div>
+
+  <div class="book" id="book">
+    <!-- 오른쪽 속지 -->
+    <section class="page" id="page" aria-label="데스노트 속지">
+      <div class="page-inner">
+        <header class="page-head">
+          <div class="brand">
+            <span class="brand-mark">DEATH NOTE</span>
+            <span class="brand-sub">오늘의 화 기록장</span>
+          </div>
+          <div class="datebar">
+            <button class="datebtn" id="calBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="calendar">
+              <span id="dateLabel">—</span>
+              <svg viewBox="0 0 24 24" class="cal-ico" aria-hidden="true">
+                <path d="M7 3v3M17 3v3M4 9h16M6 5h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/>
+              </svg>
+            </button>
+            <button class="ghostbtn" id="todayBtn">오늘</button>
+          </div>
+        </header>
+
+        <div class="listwrap" id="listwrap">
+          <div class="entries" id="entries"></div>
+        </div>
+
+        <form class="composer" id="form" autocomplete="off">
+          <div class="composer-row">
+            <input class="field name" id="name" name="name" type="text" placeholder="이름" maxlength="24" aria-label="이름" enterkeyhint="done">
+            <button class="writebtn" id="writeBtn" type="submit">
+              <span class="writebtn-ink" aria-hidden="true"></span>
+              적기
+            </button>
+          </div>
+          <input class="field note" id="note" name="note" type="text" placeholder="한 줄 사유 (선택)" maxlength="48" aria-label="한 줄 사유" enterkeyhint="done">
+        </form>
+
+        <footer class="page-foot">
+          <button class="footbtn" id="closeBtn" type="button">노트 덮기</button>
+          <button class="footbtn rules-link" id="rulesBtn" type="button">사용법</button>
+          <span class="count" id="count">0명</span>
+        </footer>
+      </div>
+
+      <!-- 달력 -->
+      <div class="calendar" id="calendar" role="dialog" aria-label="날짜 선택" hidden>
+        <div class="cal-head">
+          <button class="cal-nav" type="button" data-nav="-1" aria-label="이전 달">‹</button>
+          <div class="cal-title" id="calTitle">—</div>
+          <button class="cal-nav" type="button" data-nav="1" aria-label="다음 달">›</button>
+        </div>
+        <div class="cal-week" aria-hidden="true">
+          <span class="sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="sat">토</span>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="cal-foot">
+          <button class="cal-today" id="calToday" type="button">오늘로</button>
+          <span class="cal-legend"><i aria-hidden="true"></i>기록 있는 날</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 표지 -->
+    <div class="cover" id="cover" role="button" tabindex="0" aria-label="데스노트 표지 — 눌러서 펼치기">
+      <div class="cover-face front">
+        <div class="cover-photo"></div>
+        <div class="cover-sheen" id="sheen"></div>
+        <div class="cover-edge" aria-hidden="true"></div>
+      </div>
+      <div class="cover-face back">
+        <div class="back-paper">
+          <div class="rules" id="rules">
+            <div class="rules-head">HOW TO USE IT</div>
+            <p class="rules-lead">이 노트는 오늘의 화를 보관하는 노트입니다.</p>
+            <ol class="rule-list">
+              <li><b>이 노트에 오늘 빡치게 한 자의 이름을 적으면, 마음이 조금 평온해진다.</b></li>
+              <li>이름을 적을 때 그 사람 얼굴을 떠올리면 더 시원하다. 효과는 마음 나름이다.</li>
+              <li>같은 날 여러 번 적어도 된다. 한 사람을 두 번 적으면 두 배로 억울했다는 뜻이다.</li>
+              <li>얼굴이 잘 떠오르지 않는 상대라면, 이름 대신 ‘어떤 사람’이라고 적어도 된다.</li>
+              <li>적은 기록은 날짜별로 이 노트에 남는다. 지난 기록은 위쪽 달력으로 찾아보면 된다.</li>
+              <li>한 기록은 언제든 지울 수 있다. 지우면 마음도 조금 가벼워진다.</li>
+              <li>이 노트에 적힌 사람에게는 아무 일도 일어나지 않는다. 종이와 네 마음만 조금 상한다.</li>
+              <li>다 적었으면 노트를 덮고, 물 한 잔 마시고, 오늘의 너로 돌아간다.</li>
+            </ol>
+            <p class="rules-sign">※ 이 노트는 화를 보관하는 용도입니다. 진짜 사람에게는 쓰지 마세요.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="hint" id="hint"><span class="hint-dot" aria-hidden="true"></span>표지를 눌러 펼치기</p>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<button class="sound-toggle" id="soundBtn" type="button" aria-label="소리 끄기" aria-pressed="true">
+  <svg viewBox="0 0 24 24" aria-hidden="true" class="ico-on">
+    <path d="M4 9h3l4-3v12l-4-3H4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18 6a8.5 8.5 0 0 1 0 12"/>
+  </svg>
+  <svg viewBox="0 0 24 24" aria-hidden="true" class="ico-off">
+    <path d="M4 9h3l4-3v12l-4-3H4z"/><path d="M15.5 9.5l5 5M20.5 9.5l-5 5"/>
+  </svg>
+</button>
+
+<div class="modal" id="rulesModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-label="노트 사용법">
+    <div class="modal-body" id="modalBody"></div>
+    <button class="modal-close" id="modalClose" type="button">닫기</button>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
