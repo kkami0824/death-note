@@ -527,7 +527,9 @@
   /* ---------------- 사용법 모달 ---------------- */
   function openRules() {
     modalBody.textContent = '';
-    modalBody.appendChild(rulesEl.cloneNode(true));
+    const clone = rulesEl.cloneNode(true);
+    clone.removeAttribute('id');
+    modalBody.appendChild(clone);
     rulesModal.hidden = false;
     requestAnimationFrame(() => rulesModal.classList.add('show'));
   }
