@@ -104,7 +104,9 @@ body.open .book-shadow {
   transform: translate3d(0, 0, 0) rotateX(6deg) rotateY(-9deg);
   transition: transform 1.2s var(--ease);
   will-change: transform;
+  pointer-events: none;
 }
+.book .page, .book .cover { pointer-events: auto; }
 body.open .book {
   transform: translate3d(calc(var(--pw) * .5), 0, 0) rotateX(0deg) rotateY(0deg);
 }
