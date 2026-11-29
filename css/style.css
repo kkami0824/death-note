@@ -134,7 +134,7 @@ body.open .book {
 .page-inner {
   position: absolute; inset: 0;
   display: flex; flex-direction: column;
-  padding: 15px 16px 10px 30px;
+  padding: 15px 16px 13px 32px;
   background:
     radial-gradient(120% 78% at 12% -4%, #f7f0de 0%, #ecdfc4 52%, #e0d2b3 100%);
 }
@@ -225,7 +225,7 @@ body.open .book {
 .entry .body { min-width: 0; }
 .entry .name {
   font-family: "Nanum Pen Script", cursive;
-  font-size: 30px; line-height: 1.16; color: #1d1712;
+  font-size: 32px; line-height: 1.1; color: #1d1712;
   letter-spacing: .01em;
   overflow-wrap: anywhere;
 }
@@ -293,6 +293,7 @@ body.open .book {
   flex: 0 0 auto; padding-top: 7px;
   border-top: 1px solid rgba(122, 96, 60, .3);
   display: flex; flex-direction: column; gap: 2px;
+  padding-left: 2px;
 }
 .composer-row { display: flex; align-items: flex-end; gap: 8px; border-bottom: 1px solid rgba(122, 96, 60, .38); transition: border-color .2s; }
 .composer-row:focus-within { border-bottom-color: var(--ink); }
@@ -367,7 +368,7 @@ body.open .book {
   outline: none;
 }
 .cover:focus-visible .cover-face.front { box-shadow: 0 0 0 2px rgba(255, 214, 170, .8), 0 34px 60px -24px rgba(0, 0, 0, .9); }
-body.open .cover { transform: rotateY(-176deg); cursor: default; pointer-events: none; }
+body.open .cover { transform: rotateY(-180deg); cursor: default; pointer-events: none; }
 body.open .cover-face { pointer-events: none; }
 
 .cover-face {
